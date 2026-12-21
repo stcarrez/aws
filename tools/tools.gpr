@@ -18,7 +18,7 @@
 
 with "aws_lal";
 with "../shared";
-with "../aws";
+with "aws";
 with "../win32/win32";
 
 project Tools is
@@ -73,12 +73,6 @@ project Tools is
    --------------
 
    package Compiler renames Shared.Compiler;
-
-   ------------
-   -- Naming --
-   ------------
-
-   package Naming renames Shared.Naming;
 
    ------------
    -- Binder --

@@ -1,7 +1,7 @@
 ------------------------------------------------------------------------------
 --                              Ada Web Server                              --
 --                                                                          --
---                     Copyright (C) 2000-2025, AdaCore                     --
+--                     Copyright (C) 2000-2026, AdaCore                     --
 --                                                                          --
 --  This library is free software;  you can redistribute it and/or modify   --
 --  it under terms of the  GNU General Public License  as published by the  --
@@ -35,9 +35,13 @@ package body SOAP.Parameters is
    -- "&" --
    ---------
 
+   overriding
    function "&" (P : List; O : Types.Object'Class) return List is
    begin
-      return P & Types."+" (O);
+      return L : List do
+         L.Append (P);
+         L.Append (O);
+      end return;
    end "&";
 
    ---------
@@ -46,7 +50,7 @@ package body SOAP.Parameters is
 
    function "+" (O : Types.Object'Class) return List is
    begin
-      return [Types."+" (O)];
+      return [O];
    end "+";
 
    --------------
@@ -55,13 +59,11 @@ package body SOAP.Parameters is
 
    function Argument
      (P    : List;
-      Name : String) return Types.Object'Class
-   is
-      use type Types.Object_Safe_Pointer;
+      Name : String) return Types.Object'Class is
    begin
       for E of P loop
-         if Types.Name (-E) = Name then
-            return -E;
+         if Types.Name (E) = Name then
+            return E;
          end if;
       end loop;
 
@@ -74,11 +76,9 @@ package body SOAP.Parameters is
 
    function Argument
      (P : List;
-      N : Positive) return Types.Object'Class
-   is
-      use type Types.Object_Safe_Pointer;
+      N : Positive) return Types.Object'Class is
    begin
-      return -P (N);
+      return P (N);
    end Argument;
 
    --------------------
@@ -232,10 +232,9 @@ package body SOAP.Parameters is
    -----------
 
    function Exist (P : List; Name : String) return Boolean is
-      use type Types.Object_Safe_Pointer;
    begin
       for E of P loop
-         if Types.Name (-E) = Name then
+         if Types.Name (E) = Name then
             return True;
          end if;
       end loop;
@@ -365,32 +364,33 @@ package body SOAP.Parameters is
       return Types.Get (Argument (P, Name));
    end Get;
 
-   function Get (P : List) return Types.Object_Set is
+   function Get (P : List) return Types.Set.Object is
    begin
       return [for E of P => E];
    end Get;
 
-   function Get (P : List; Name : String) return Types.Object_Set is
-      use type SOAP.Types.Object_Safe_Pointer;
+   function Get (P : List; Name : String) return Types.Set.Object is
+   begin
+      return Get (List'(Get (P, Name)));
+   end Get;
 
-      S : Types.Object_Set (1 .. Argument_Count (P));
-      K : Natural := 0;
+   function Get (P : List; Name : String) return List is
+      L : List;
    begin
       for E of P loop
-         if SOAP.Types.Name (-E) = Name then
-            K := @ + 1;
-            S (K) := E;
+         if SOAP.Types.Name (E) = Name then
+            L.Append (E);
          end if;
       end loop;
 
-      return S (1 .. K);
+      return L;
    end Get;
 
    -------------
    -- To_List --
    -------------
 
-   function To_List (Set : Types.Object_Set) return List is
+   function To_List (Set : Types.Set.Object) return List is
    begin
       return [for E of Set => E];
    end To_List;
