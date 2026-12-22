@@ -37,7 +37,7 @@ with Ada.Strings.Fixed;
 with Ada.Strings.Maps.Constants;
 with Ada.Text_IO;
 
-with GNATCOLL.Random;
+with AWS.Random;
 
 pragma Warnings (Off);
 with Ada.Strings.Unbounded.Aux;
@@ -52,7 +52,7 @@ package body AWS.Utils is
    use type Ada.Directories.File_Kind;
 
    function Integer_Random is new
-     GNATCOLL.Random.Random_Range (Random_Integer);
+     AWS.Random.Random_Range (Random_Integer);
 
    function Local_To_GMT (DT : Calendar.Time) return Calendar.Time
      with Inline;
@@ -1007,7 +1007,7 @@ package body AWS.Utils is
 
    procedure Random_String (Item : out String) is
    begin
-      GNATCOLL.Random.Random_Alphanumerical_String (Item);
+      AWS.Random.Random_Alphanumerical_String (Item);
    end Random_String;
 
    function Random_String (Length : Natural) return String is

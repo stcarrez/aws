@@ -22,11 +22,9 @@ with "../shared";
 with "../include/include";
 with "../ssl/ssl";
 
-with "gnatcoll_core";
-
 library project Src is
 
-   for Languages use ("Ada", "Project file");
+   for Languages use ("Ada", "Project file", "C");
 
    for Source_Dirs use
      ("core", "extended", "http2", "../templates_parser/src", "../config/src",
@@ -46,11 +44,9 @@ library project Src is
 
    case Shared.S_Target is
       when "Windows_NT" =>
-         for Languages use Project'Languages & ("C");
          for Source_Dirs use Project'Source_Dirs & ("win32");
 
       when "vxworks" =>
-         for Languages use Project'Languages & ("C");
          for Source_Dirs use Project'Source_Dirs & ("poll");
 
       when others =>
@@ -68,7 +64,8 @@ library project Src is
             when "Windows_NT" =>
                for Library_Options use ("-lwsock32", "-lws2_32");
             when others =>
-               null;
+               --  For AWS.Plugins (dlopen) used by the dynamic SSL loader
+               for Library_Options use ("-ldl");
          end case;
 
          case Shared.LDAP is
@@ -185,6 +182,34 @@ library project Src is
               use "aws-net-ssl-certificate-impl__gnutls.ads";
             for Implementation ("AWS.Net.SSL.Certificate.Impl")
               use "aws-net-ssl-certificate-impl__gnutls.adb";
+      end case;
+
+      --  Internalized packages (copied from GNATCOLL, renamed with AWS)
+
+      case Shared.S_Target is
+         when "Windows_NT" =>
+            for Implementation ("AWS.Plugins")
+              use "aws-plugins__windows.adb";
+            for Implementation ("AWS.OS.Random")
+              use "aws-os-random__win32.adb";
+            for Specification ("AWS.OS.Constants")
+              use "aws-os-constants__windows.ads";
+
+         when "Darwin" =>
+            for Implementation ("AWS.Plugins")
+              use "aws-plugins__unix.adb";
+            for Implementation ("AWS.OS.Random")
+              use "aws-os-random__unix.adb";
+            for Specification ("AWS.OS.Constants")
+              use "aws-os-constants__osx.ads";
+
+         when others =>
+            for Implementation ("AWS.Plugins")
+              use "aws-plugins__unix.adb";
+            for Implementation ("AWS.OS.Random")
+              use "aws-os-random__unix.adb";
+            for Specification ("AWS.OS.Constants")
+              use "aws-os-constants__unix.ads";
       end case;
 
    end Naming;

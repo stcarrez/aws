@@ -27,19 +27,19 @@
 --  covered by the  GNU Public License.                                     --
 ------------------------------------------------------------------------------
 
-with GNATCOLL.Plugins;
-with GNATCOLL.OS.Constants;
+with AWS.Plugins;
+with AWS.OS.Constants;
 with Interfaces.C.Strings;
 
 package body SSL.Loader is
 
-   use GNATCOLL.Plugins;
+   use AWS.Plugins;
    use Interfaces;
    use type System.Address;
 
    package CS renames C.Strings;
 
-   DLL_Ext : String renames GNATCOLL.OS.Constants.DLL_Ext;
+   DLL_Ext : String renames AWS.OS.Constants.DLL_Ext;
 
    Crypto_Lib_Name : constant String := "libcrypto" & DLL_Ext;
    SSL_Lib_Name    : constant String := "libssl" & DLL_Ext;

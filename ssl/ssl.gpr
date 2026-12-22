@@ -21,8 +21,6 @@ with "../shared";
 with "crypto_lib";
 with "ssl_lib";
 
-with "gnatcoll_core";
-
 library project SSL is
 
    case Shared.Socket is
@@ -62,6 +60,19 @@ library project SSL is
    for Library_Kind use Shared.Library_Type;
    for Leading_Library_Options use Shared.Leading_Library_Options;
    for Run_Path_Option use ();
+
+   case Shared.Library_Type is
+      when "relocatable" =>
+         case Shared.S_Target is
+            when "Windows_NT" =>
+               null;
+            when others =>
+               --  For AWS.Plugins (dlopen) used by the dynamic SSL loader
+               for Library_Options use ("-ldl");
+         end case;
+      when others =>
+         null;
+   end case;
 
    ---------
    -- Ide --
