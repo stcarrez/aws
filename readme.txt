@@ -1,6 +1,13 @@
 
-                            A W S - Ada Web Server
-                                24.0 release
+                            A W S - Ada Web Server - No GNATCOLL
+                                26.0 release
+
+Stephane Carre's note 2026-12-22:
+This branch contains the Ada Web Server modified to allow building and
+installation without the GNATCOLL dependency.  The GNATCOLL specific packages
+have been integrated and renamed as children of the AWS package.  This branch
+is intended to simplify the build and installation.
+
 
 Authors:
    Dmitriy Anisimkov
