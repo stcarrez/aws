@@ -1,7 +1,7 @@
 description = "Ada Web Server"
 website = "https://github.com/adacore/aws"
 name = "aws"
-version = "25.3.0"
+version = "25.4.0"
 authors = ["AdaCore"]
 licenses = "GPL-3.0-only WITH GCC-exception-3.1"
 maintainers = ["chouteau@adacore.com"]
@@ -56,7 +56,7 @@ type = "post-fetch"
 command = ["sh", "-c", "mv `gcc -dumpmachine`/ ./build"]
 
 [[depends-on]]
-xmlada = "~25.0.0"
+xmlada = "^25.0.0|^26.0.0|^27.0.0"
 make = "*"
 gnat = ">=12"
 openssl = ">=1.1.0"
