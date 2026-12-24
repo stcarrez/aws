@@ -58,7 +58,7 @@ command = ["sh", "-c", "mv `gcc -dumpmachine`/ ./build"]
 [[depends-on]]
 xmlada = "^25.0.0|^26.0.0|^27.0.0"
 make = "*"
-gnat = ">=12"
+gnat = ">=14"
 openssl = ">=1.1.0"
 
 [configuration]
